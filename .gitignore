@@ -4,3 +4,14 @@ node_modules/
 .DS_Store
 backend/.env
 frontend/.env
+
+# Project docs (keep locally, not in repo)
+ARCHITECTURE.md
+CREDENTIALS.md
+FEATURES_CHECKLIST.md
+FINAL_DELIVERY.md
+PROJECT_SUMMARY.md
+SETUP_GUIDE.md
+TROUBLESHOOTING.md
+WELCOME.txt
+START_HERE.txt
