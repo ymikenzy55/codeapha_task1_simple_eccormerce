@@ -189,6 +189,7 @@ async function loadOrders() {
                                     <option value="delivered">Delivered</option>
                                     <option value="cancelled">Cancelled</option>
                                 </select>
+                                <button class="action-btn btn-delete" onclick="deleteOrder(${o.id})">Delete</button>
                             </td>
                         </tr>
                     `).join('')}
@@ -535,6 +536,28 @@ async function updateOrderStatus(orderId, status) {
         console.error('Error updating order:', error);
         Modal.error('Failed to update order status');
     }
+}
+
+async function deleteOrder(orderId) {
+    Modal.confirm(
+        `Permanently delete Order #${orderId}? This cannot be undone.`,
+        async () => {
+            try {
+                const result = await api.delete(`/orders/${orderId}`, token);
+                if (result.error) { Modal.error(result.error); return; }
+                Modal.success('Order deleted successfully!', () => {
+                    loadOrders();
+                    loadStats();
+                });
+            } catch (error) {
+                console.error('Error deleting order:', error);
+                Modal.error('Failed to delete order');
+            }
+        },
+        null,
+        'Delete',
+        'Cancel'
+    );
 }
 
 async function deleteProduct(productId) {

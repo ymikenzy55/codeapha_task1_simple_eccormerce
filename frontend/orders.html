@@ -36,24 +36,29 @@
         </div>
     </nav>
 
-    <div class="breadcrumbs">
+    <!-- Orders Dashboard Banner -->
+    <div class="orders-banner">
         <div class="container">
-            <div class="breadcrumbs-container">
-                <a href="index.html" class="breadcrumb-item">Home</a>
-                <span class="breadcrumb-separator">›</span>
-                <span class="breadcrumb-item active">My Orders</span>
-            </div>
+            <div id="greeting-name" class="greeting-name">My Orders</div>
+            <p class="greeting-sub">Track and manage all your purchases in one place</p>
         </div>
     </div>
 
-    <section class="orders-section">
+    <!-- Dashboard Content -->
+    <div class="orders-dashboard-body">
         <div class="container">
-            <h1>My Orders</h1>
-            <div id="orders-container" class="orders-container">
+            <!-- Stats Grid -->
+            <div id="orders-stats-grid" class="orders-stats-grid"></div>
+
+            <!-- Filter Tabs -->
+            <div id="filter-tabs" class="filter-tabs"></div>
+
+            <!-- Orders List -->
+            <div id="orders-container">
                 <div class="loading">Loading orders...</div>
             </div>
         </div>
-    </section>
+    </div>
 
     <footer class="footer">
         <div class="container">

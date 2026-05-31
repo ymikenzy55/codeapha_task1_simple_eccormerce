@@ -234,6 +234,30 @@ router.post('/guest', async (req, res) => {
   }
 });
 
+// Delete order (Admin only)
+router.delete('/:id', authenticateToken, isAdmin, async (req, res) => {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('DELETE FROM order_items WHERE order_id = $1', [req.params.id]);
+    const result = await client.query('DELETE FROM orders WHERE id = $1 RETURNING id', [req.params.id]);
+
+    if (result.rows.length === 0) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: 'Order not found' });
+    }
+
+    await client.query('COMMIT');
+    res.json({ message: 'Order deleted successfully' });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    console.error('Error deleting order:', error);
+    res.status(500).json({ error: 'Server error' });
+  } finally {
+    client.release();
+  }
+});
+
 // Update order status (Admin only)
 router.put('/:id/status', authenticateToken, isAdmin, async (req, res) => {
   const { status } = req.body;
